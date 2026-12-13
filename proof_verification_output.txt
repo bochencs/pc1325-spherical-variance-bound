@@ -1,0 +1,9 @@
+PASS: PC-001325 3D spherical-window variance lower bound and finite-degree ceiling verified.
+  Double roots              : 31 (even/odd Laguerre count 62, max degree 123, Stieltjes n=30)
+  Quotient degrees          : direct=91, reciprocal=63
+  Positive Mobius coeffs    : direct=1104/1104, reciprocal=768/768
+  Certified lower bound     : C > 0.8045605379130650239895758
+  Exact objective enclosure : [0.804560537913065023989575842265, 0.804560537913065023989575842266]
+  Finite-degree ceiling     : L_* < 0.804560537913065278996506953978 (< 0.80456053791306528)
+  Remaining gap in space    : < 2.551e-16
+  Timings                   : lower=48.38s, ceiling=42.86s, total=91.24s

@@ -1,0 +1,8 @@
+# Research Log — PC-1325 (3D Spherical-Window Number Variance Lower Bound)
+
+1. Verified the PC-1325 normalization against the registered PC-001325 checker (`variance_bounds(BCC)` gives outward enclosure $[0.80865102757187872804,\ 0.80865102757187872856]$) and checked the Torquato (arXiv:1801.06924) equation numbering (the averaged periodic formula is Eq. (114) in the arXiv PDF).
+2. Replaced compactly supported auxiliary functions (used in #327 and #518) with globally supported Gaussian–Laguerre functions $h(x) = e^{-\pi|x|^2}(E(\pi|x|^2) + O(\pi|x|^2))$ paired with the exact Stieltjes–Padé rational minorant $N_{3/2,n}(t)/D_{3/2,n}(t) < F_{3/2}(t)$.
+3. Initial 10-node, $n=16$ prototype certified $C > 0.80456052305$, already closing 26.12% of the gap between #518 (`0.80311397`) and BCC (`0.80865103`).
+4. Scaled to 31 rational double roots ($n = 30$ Stieltjes order, 62 even and 62 odd Laguerre basis polynomials up to degree 123) and proved $C > 0.8045605379130650239895758$ in exact Python standard-library arithmetic (1,104/1,104 direct and 768/768 reciprocal positive Möbius coefficients across 12 intervals).
+5. Completed the unrestricted stationary point process proof (Bochner–Schwartz centered diffraction measure, ball-indicator mollification, radius averaging with Fatou/dominated convergence, and truncated Gaussian-mixture Ewald splitting) and verified the exact 62-point positive rational quadrature ceiling ($L_* < 0.80456053791306528$, remaining gap $< 2.551 \times 10^{-16}$).
+6. Ran `python3 -B -I verify_certificate.py` in a fresh isolated process (`proof_verification_output.txt`) and recorded the unmodified official checker's L0 verdict on the proof-only root (`check_output.txt`).
